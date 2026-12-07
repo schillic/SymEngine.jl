@@ -28,13 +28,13 @@ jobs:
           - windows-latest
         arch:
           - x64
-          - aarch64
-        exclude:
-          - os: macOS-latest
-            arch: x64
-          - os: ubuntu-latest
+        include:
+          # Apple Silicon; Julia 1.6 (min) has no native aarch64 macOS binaries
+          - version: 'lts'
+            os: macOS-latest
             arch: aarch64
-          - os: windows-latest
+          - version: '1'
+            os: macOS-latest
             arch: aarch64
     steps:
       - uses: actions/checkout@v7
